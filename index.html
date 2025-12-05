@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سوداني - منصة المسابقات التفاعلية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* التنسيقات العامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* تنسيقات الصفحات */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0, 0, 150, 0.1);
+            text-align: center;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .page.active {
+            display: flex;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* تنسيقات الرأس */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e8f4fc;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .logo i {
+            color: #00aa44;
+        }
+        
+        .nav-indicator {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ddd;
+            transition: all 0.3s;
+        }
+        
+        .nav-dot.active {
+            background-color: #0066cc;
+            transform: scale(1.2);
+        }
+        
+        /* تنسيقات المحتوى */
+        .content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px 10px;
+        }
+        
+        h1 {
+            color: #0066cc;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-1 h1 {
+            color: #00aa44;
+            font-size: 3rem;
+        }
+        
+        .highlight {
+            color: #0066cc;
+            font-weight: bold;
+        }
+        
+        .green-highlight {
+            color: #00aa44;
+            font-weight: bold;
+        }
+        
+        .description {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            color: #444;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature {
+            background-color: #e8f4fc;
+            padding: 20px;
+            border-radius: 15px;
+            width: 200px;
+            box-shadow: 0 4px 8px rgba(0, 102, 204, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+        
+        .feature h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        
+        /* تنسيقات الأزرار */
+        .btn {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            background-color: #0052a3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 102, 204, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-green {
+            background-color: #00aa44;
+            box-shadow: 0 5px 15px rgba(0, 170, 68, 0.3);
+        }
+        
+        .btn-green:hover {
+            background-color: #008c38;
+            box-shadow: 0 8px 20px rgba(0, 170, 68, 0.4);
+        }
+        
+        /* تنسيقات الصفحة الثانية - الجوائز */
+        .prizes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .prize {
+            background: linear-gradient(135deg, #e8f4fc, #f0f9ff);
+            border-radius: 15px;
+            padding: 25px;
+            width: 220px;
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.15);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .prize:hover {
+            border-color: #0066cc;
+            transform: translateY(-8px);
+        }
+        
+        .prize i {
+            font-size: 3rem;
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+        
+        .prize h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        
+        /* تنسيقات الصفحة الثالثة - المشاركة */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            background-color: #e8f4fc;
+            padding: 25px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            text-align: right;
+            box-shadow: 0 4px 10px rgba(0, 102, 204, 0.1);
+        }
+        
+        .step-number {
+            background-color: #0066cc;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-left: 20px;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex-grow: 1;
+        }
+        
+        .step-content h3 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        
+        /* تنسيقات الصفحة الرابعة - متابعة */
+        .announcements {
+            background-color: #f0f9ff;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: right;
+            border-right: 5px solid #0066cc;
+        }
+        
+        .announcements h3 {
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
+        
+        .announcements ul {
+            list-style-type: none;
+            padding-right: 20px;
+        }
+        
+        .announcements li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #ccc;
+            position: relative;
+            padding-right: 30px;
+        }
+        
+        .announcements li:before {
+            content: "🔔";
+            position: absolute;
+            right: 0;
+        }
+        
+        /* تنسيقات الصفحة الخامسة - الاستبيان */
+        .survey-form {
+            background-color: #f0f9ff;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 30px auto;
+            text-align: right;
+            box-shadow: 0 5px 20px rgba(0, 102, 204, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #0066cc;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: #0066cc;
+            outline: none;
+        }
+        
+        .notification {
+            background-color: #e8f7ee;
+            color: #008c38;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-right: 5px solid #00aa44;
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* تذييل الصفحة */
+        .footer {
+            text-align: center;
+            padding: 30px 0 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #e8f4fc;
+            margin-top: 30px;
+        }
+        
+        /* تنسيقات للهواتف */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .page {
+                padding: 15px;
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .page-1 h1 {
+                font-size: 2.2rem;
+            }
+            
+            .description {
+                font-size: 1.2rem;
+            }
+            
+            .features, .prizes {
+                gap: 15px;
+            }
+            
+            .feature, .prize {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-number {
+                margin-left: 0;
+                margin-bottom: 15px;
+            }
+            
+            .survey-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الرأس مع المؤشر -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-gift"></i>
+                <span>سوداني</span>
+            </div>
+            <div class="nav-indicator">
+                <div class="nav-dot active" data-page="1"></div>
+                <div class="nav-dot" data-page="2"></div>
+                <div class="nav-dot" data-page="3"></div>
+                <div class="nav-dot" data-page="4"></div>
+                <div class="nav-dot" data-page="5"></div>
+            </div>
+        </div>
+        
+        <!-- الصفحة الأولى -->
+        <div class="page page-1 active" id="page1">
+            <div class="content">
+                <h1>يا زول… جاهز تربح؟ 😍</h1>
+                <p class="description">
+                    سوداني جايبالكم أكبر المسابقات وأجمل الجوائز، ودا كلّو بس عشان نقرّب ليكم ونخلي تجربتكم معانا أحلى وأمتع.
+                </p>
+                <p class="description">
+                    هنا في منصّة المسابقة، كل الحاجات واضحة وسهلة:
+                </p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-user-plus"></i>
+                        <h3>بتسجّل</h3>
+                        <p>عملية تسجيل سريعة وآمنة</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-trophy"></i>
+                        <h3>تشارك</h3>
+                        <p>شارك في المسابقات بسهولة</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-gift"></i>
+                        <h3>تستنى فرصتك تكسب ✨</h3>
+                        <p>انتظر النتائج وكن من الفائزين</p>
+                    </div>
+                </div>
+                
+                <p class="description">
+                    وكل ما تشارك أكتر… فرصتك تكبر أكتر!
+                </p>
+                
+                <button class="btn next-btn" data-next="2">اكتشف الجوائز الرائعة!</button>
+            </div>
+        </div>
+        
+        <!-- الصفحة الثانية -->
+        <div class="page" id="page2">
+            <div class="content">
+                <h1>جوائز سوداني المميزة 🎁</h1>
+                <p class="description">
+                    سوداني ما بخيّل عليكم، الجوائز دي معمولة مخصوص عشان تفرح الزول وتغيّر ليهو يومو.
+                </p>
+                
+                <div class="prizes">
+                    <div class="prize">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>هواتف ذكية</h3>
+                        <p>أحدث الموديلات من أشهر العلامات</p>
+                    </div>
+                    <div class="prize">
+                        <i class="fas fa-wifi"></i>
+                        <h3>إنترنت مجاني</h3>
+                        <p>باقات إنترنت لمدة 3 أشهر</p>
+                    </div>
+                    <div class="prize">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>رصيد مجاني</h3>
+                        <p>رصيد لجميع شبكات الاتصال</p>
+                    </div>
+                    <div class="prize">
+                        <i class="fas fa-gift"></i>
+                        <h3>هدايا أسبوعية</h3>
+                        <p>جوائز قيمة كل أسبوع</p>
+                    </div>
+                    <div class="prize">
+                        <i class="fas fa-star"></i>
+                        <h3>جوائز كبيرة شهرياً</h3>
+                        <p>جوائز قيمتها تصل إلى مليون جنيه</p>
+                    </div>
+                </div>
+                
+                <p class="description">
+                    كل شهر فيه فرص جديدة للفوز! 😍
+                </p>
+                
+                <button class="btn next-btn" data-next="3">كيف تشارك؟</button>
+            </div>
+        </div>
+        
+        <!-- الصفحة الثالثة -->
+        <div class="page" id="page3">
+            <div class="content">
+                <h1>🚀 كيف تشارك؟</h1>
+                <p class="description">
+                    المشاركة سهلة جداً ومتاحة للجميع، اتبع الخطوات البسيطة التالية:
+                </p>
+                
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">١</div>
+                        <div class="step-content">
+                            <h3>أدخل رقمك في الخانة</h3>
+                            <p>اكتب رقم هاتفك السوداني الصحيح في المكان المخصص</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">٢</div>
+                        <div class="step-content">
+                            <h3>اتبع الخطوات</h3>
+                            <p>ستتلقى رسالة تحتوي على رمز التحقق، أدخله في المكان المخصص</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">٣</div>
+                        <div class="step-content">
+                            <h3>وأها… إنت داخل السحب!</h3>
+                            <p>بعد التأكيد، ستكون مشاركاً في السحب وتنتظر فرصتك للفوز</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn next-btn" data-next="4">تابع آخر الأخبار</button>
+            </div>
+        </div>
+        
+        <!-- الصفحة الرابعة -->
+        <div class="page" id="page4">
+            <div class="content">
+                <h1>🔔 خليك متابع!</h1>
+                <p class="description">
+                    هنا بنعلن كل تفاصيل السحوبات والجوائز والفائزين.
+                    <br>ولو ما ربحت هالمرة… ممكن تكون إنت الفائز الجاي 👑
+                </p>
+                
+                <div class="announcements">
+                    <h3>آخر التحديثات والإعلانات:</h3>
+                    <ul>
+                        <li>تم زيادة قيمة الجوائز الشهرية بنسبة 20%</li>
+                        <li>مسابقة جديدة خاصة بشهر يناير ستبدأ الأسبوع القادم</li>
+                        <li>تم إضافة 10 جوائز أسبوعية جديدة</li>
+                    </ul>
+                </div>
+                
+                <p class="description">
+                    💛 سوداني… أقرب ليك
+                    <br>
+                    وجودك معانا ما بس مشاركة في مسابقة—دا تواصل، متعة، وجو مليان فرص.
+                    <br>
+                    شارِك… وانشر البِشارة لأصحابك، وخلي الكل يستمتع بالفرصة.
+                </p>
+                
+                <button class="btn next-btn" data-next="5">شارك الآن في المسابقة</button>
+            </div>
+        </div>
+        
+        <!-- الصفحة الخامسة -->
+        <div class="page" id="page5">
+            <div class="content">
+                <h1>استمارة المشاركة في المسابقة</h1>
+                <p class="description">
+                    أدخل بياناتك للمشاركة في مسابقات سوداني والاستفادة من جميع العروض
+                </p>
+                
+                <div class="survey-form">
+                    <div class="form-group">
+                        <label for="phone">1- رقم الهاتف</label>
+                        <input type="tel" id="phone" placeholder="مثال: 0912345678" maxlength="10">
+                        <small style="color: #666; display: block; margin-top: 5px;">يرجى إدخال رقم هاتف سوداني صحيح (10 أرقام)</small>
+                    </div>
+                    
+                    <div id="notification" class="notification">
+                        <i class="fas fa-check-circle" style="margin-left: 10px;"></i>
+                        <strong>تم تأكيد رقمك بنجاح!</strong>
+                        <p>رقمك <span id="confirmed-phone"></span> تم تسجيله ضمن قاعدة بيانات شركة سوداني. سيتم التواصل معك خلال 24 ساعة.</p>
+                        <p>شكراً لمشاركتك في مسابقات سوداني!</p>
+                    </div>
+                    
+                    <button class="btn btn-green" id="submit-btn">تأكيد المشاركة</button>
+                </div>
+                
+                <div class="footer">
+                    <p>شكراً لثقتك بمنصة سوداني للمسابقات التفاعلية</p>
+                    <p>جميع الحقوق محفوظة © 2023 سوداني</p>
+                    <p style="margin-top: 15px;">
+                        <button class="btn" id="restart-btn" style="padding: 10px 25px; font-size: 1rem;">العودة للصفحة الأولى</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تنقل بين الصفحات
+        document.addEventListener('DOMContentLoaded', function() {
+            // عناصر الصفحات
+            const pages = document.querySelectorAll('.page');
+            const navDots = document.querySelectorAll('.nav-dot');
+            const nextButtons = document.querySelectorAll('.next-btn');
+            const submitButton = document.getElementById('submit-btn');
+            const restartButton = document.getElementById('restart-btn');
+            const phoneInput = document.getElementById('phone');
+            const notification = document.getElementById('notification');
+            const confirmedPhone = document.getElementById('confirmed-phone');
+            
+            // الانتقال إلى صفحة محددة
+            function goToPage(pageNumber) {
+                // إخفاء جميع الصفحات
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // إظهار الصفحة المطلوبة
+                document.getElementById(`page${pageNumber}`).classList.add('active');
+                
+                // تحديث نقاط التنقل
+                navDots.forEach(dot => {
+                    dot.classList.remove('active');
+                    if (parseInt(dot.dataset.page) === pageNumber) {
+                        dot.classList.add('active');
+                    }
+                });
+                
+                // التمرير لأعلى الصفحة
+                window.scrollTo(0, 0);
+            }
+            
+            // إضافة أحداث لأزرار التالي
+            nextButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const nextPage = parseInt(this.dataset.next);
+                    goToPage(nextPage);
+                });
+            });
+            
+            // إضافة أحداث لنقاط التنقل
+            navDots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const pageNumber = parseInt(this.dataset.page);
+                    goToPage(pageNumber);
+                });
+            });
+            
+            // التحقق من رقم الهاتف وإظهار الإشعار
+            submitButton.addEventListener('click', function() {
+                const phoneValue = phoneInput.value.trim();
+                
+                // التحقق من صحة الرقم (10 أرقام سودانية)
+                if (phoneValue.length === 10 && /^[0-9]+$/.test(phoneValue) && 
+                    (phoneValue.startsWith('09') || phoneValue.startsWith('01'))) {
+                    
+                    // إظهار الإشعار
+                    confirmedPhone.textContent = phoneValue;
+                    notification.style.display = 'block';
+                    
+                    // تعطيل الزر والمجال بعد الإرسال
+                    submitButton.disabled = true;
+                    phoneInput.disabled = true;
+                    submitButton.textContent = 'تم الإرسال بنجاح ✓';
+                    
+                    // إظهار رسالة نجاح إضافية
+                    setTimeout(() => {
+                        alert('شكراً لمشاركتك! سنقوم بالتواصل معك قريباً.');
+                    }, 500);
+                } else {
+                    // رقم غير صحيح
+                    alert('يرجى إدخال رقم هاتف سوداني صحيح (10 أرقام تبدأ بـ 09 أو 01)');
+                    phoneInput.focus();
+                }
+            });
+            
+            // زر إعادة البدء
+            restartButton.addEventListener('click', function() {
+                goToPage(1);
+                
+                // إعادة تعيين النموذج
+                phoneInput.value = '';
+                phoneInput.disabled = false;
+                submitButton.disabled = false;
+                submitButton.textContent = 'تأكيد المشاركة';
+                notification.style.display = 'none';
+            });
+            
+            // محاكاة تحميل الصفحة مع انتقال سلس
+            setTimeout(() => {
+                document.body.style.opacity = 1;
+            }, 100);
+        });
+        
+        // تأثيرات إضافية عند التمرير
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            
+            // تأثير بارالاكس بسيط للخلفية
+            document.body.style.backgroundPosition = `0px ${rate}px`;
+        });
+        
+        // تهيئة بعض القيم العشوائية لرقم الهاتف (للتجربة فقط)
+        window.addEventListener('load', function() {
+            const randomPhone = '09' + Math.floor(10000000 + Math.random() * 90000000).toString().substring(0, 8);
+            document.getElementById('phone').placeholder = `مثال: ${randomPhone}`;
+        });
+    </script>
+</body>
+</html>
